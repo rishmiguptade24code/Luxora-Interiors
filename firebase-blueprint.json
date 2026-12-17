@@ -1,0 +1,378 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private customer or administrator account profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "UserAddress": {
+      "title": "UserAddress",
+      "description": "Saved Indian delivery address for a customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 10, "maxLength": 15 },
+        "line1": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pinCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "recipientName", "phone", "line1", "city", "state", "pinCode", "createdAt", "updatedAt"]
+    },
+    "HomeProfile": {
+      "title": "HomeProfile",
+      "description": "Saved home configuration, room dimensions, style, and budget preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "propertyType": { "type": "string", "maxLength": 60 },
+        "bhkConfig": { "type": "string", "maxLength": 40 },
+        "preferredStyle": { "type": "string", "maxLength": 60 },
+        "colourPalette": { "type": "string", "maxLength": 80 },
+        "budgetRange": { "type": "string", "maxLength": 60 },
+        "roomsCount": { "type": "integer" },
+        "totalAreaSqFt": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "propertyType", "bhkConfig", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Furniture or home decor product in the LUXORA store.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 60 },
+        "subCategory": { "type": "string", "maxLength": 60 },
+        "roomType": { "type": "string", "maxLength": 60 },
+        "priceInr": { "type": "number" },
+        "originalPriceInr": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "material": { "type": "string", "maxLength": 120 },
+        "colour": { "type": "string", "maxLength": 80 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "dimensions": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "visualTheme": { "type": "string", "maxLength": 60 },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "priceInr", "stock", "material", "colour", "imageUrl"]
+    },
+    "InteriorDesign": {
+      "title": "InteriorDesign",
+      "description": "Curated room-wise interior design entry linked to shoppable products.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "roomCategory": { "type": "string", "maxLength": 60 },
+        "subCategory": { "type": "string", "maxLength": 80 },
+        "style": { "type": "string", "maxLength": 60 },
+        "colourPalette": { "type": "string", "maxLength": 80 },
+        "propertySuitability": { "type": "string", "maxLength": 200 },
+        "minAreaSqFt": { "type": "number" },
+        "maxAreaSqFt": { "type": "number" },
+        "recommendedDimensions": { "type": "string", "maxLength": 120 },
+        "estimatedBudgetInr": { "type": "number" },
+        "budgetTier": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "materials": { "type": "array" },
+        "furnitureSummary": { "type": "array" },
+        "lightingSuggestions": { "type": "string", "maxLength": 500 },
+        "linkedProductIds": { "type": "array" },
+        "popular": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "roomCategory", "style", "colourPalette", "estimatedBudgetInr", "imageUrl"]
+    },
+    "DesignPackage": {
+      "title": "DesignPackage",
+      "description": "Digital & full-service interior design package.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "tier": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "suitablePropertyTypes": { "type": "string", "maxLength": 200 },
+        "includedRooms": { "type": "string", "maxLength": 200 },
+        "pricingMethod": { "type": "string", "maxLength": 120 },
+        "priceInr": { "type": "number" },
+        "deliveryTimeline": { "type": "string", "maxLength": 100 },
+        "deliverables": { "type": "array" },
+        "termsSummary": { "type": "string", "maxLength": 800 },
+        "available": { "type": "boolean" }
+      },
+      "required": ["name", "tier", "priceInr", "deliveryTimeline", "available"]
+    },
+    "DesignProject": {
+      "title": "DesignProject",
+      "description": "Customer customized home design project created via Design Your Home wizard.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "propertyType": { "type": "string", "maxLength": 60 },
+        "bhkConfig": { "type": "string", "maxLength": 40 },
+        "scope": { "type": "string", "maxLength": 80 },
+        "rooms": { "type": "array" },
+        "style": { "type": "string", "maxLength": 60 },
+        "colourPalette": { "type": "string", "maxLength": 80 },
+        "budgetRange": { "type": "string", "maxLength": 60 },
+        "budgetMaxInr": { "type": "number" },
+        "customInstructions": { "type": "string", "maxLength": 2000 },
+        "selectedDesignId": { "type": "string", "maxLength": 128 },
+        "assignedDesigner": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["draft", "submitted", "in_review", "in_design", "delivered", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectTitle", "propertyType", "bhkConfig", "style", "status", "createdAt", "updatedAt"]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Booked interior design consultation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingRef": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "serviceType": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 10, "maxLength": 15 },
+        "propertyType": { "type": "string", "maxLength": 60 },
+        "bhkConfig": { "type": "string", "maxLength": 40 },
+        "roomType": { "type": "string", "maxLength": 80 },
+        "roomDimensions": { "type": "string", "maxLength": 120 },
+        "budget": { "type": "string", "maxLength": 80 },
+        "interiorStyle": { "type": "string", "maxLength": 80 },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "instructions": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "scheduled", "completed", "rejected"] },
+        "scheduledSlot": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookingRef", "serviceType", "fullName", "email", "phone", "preferredDate", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order for physical furniture/decor or digital design package.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderRef": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "shippingAddress": { "type": "string", "maxLength": 500 },
+        "pinCode": { "type": "string", "maxLength": 10 },
+        "orderType": { "type": "string", "enum": ["physical", "package", "mixed"] },
+        "items": { "type": "array" },
+        "subtotalInr": { "type": "number" },
+        "discountInr": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "taxInr": { "type": "number" },
+        "deliveryInr": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "deliveryMethod": { "type": "string", "maxLength": 40 },
+        "estimatedDelivery": { "type": "string", "maxLength": 80 },
+        "paymentMethod": { "type": "string", "enum": ["razorpay", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "placed", "confirmed", "processing", "in_design", "shipped", "out_for_delivery", "delivered", "cancelled"] },
+        "razorpayOrderId": { "type": "string", "maxLength": 120 },
+        "razorpayPaymentId": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderRef", "customerName", "orderType", "items", "totalInr", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved product, interior design, or design package.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "itemType": { "type": "string", "enum": ["product", "design", "package"] },
+        "title": { "type": "string", "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "priceInr": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "title", "createdAt"]
+    },
+    "AiDesign": {
+      "title": "AiDesign",
+      "description": "Saved AI Room Designer concept and optional generated visual.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "roomCategory": { "type": "string", "maxLength": 60 },
+        "style": { "type": "string", "maxLength": 60 },
+        "colourPalette": { "type": "string", "maxLength": 80 },
+        "dimensions": { "type": "string", "maxLength": 100 },
+        "budget": { "type": "string", "maxLength": 80 },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "conceptSummary": { "type": "string", "maxLength": 4000 },
+        "estimatedCostInr": { "type": "number" },
+        "hasGeneratedImage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "roomCategory", "style", "conceptSummary", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review for a design or product.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["product", "design", "service"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "targetType", "rating", "comment", "approved", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry from the Contact page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "replied", "closed"] },
+        "adminReply": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Verified payment record linked to a customer order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderRef": { "type": "string", "maxLength": 40 },
+        "method": { "type": "string", "enum": ["razorpay", "cod"] },
+        "razorpayOrderId": { "type": "string", "maxLength": 120 },
+        "razorpayPaymentId": { "type": "string", "maxLength": 120 },
+        "amountInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "verified", "refunded", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "orderRef", "method", "amountInr", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profile."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/UserAddress" },
+      "description": "Saved delivery addresses for the user."
+    },
+    "/users/{userId}/home_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/HomeProfile" },
+      "description": "Saved home dimension and preference profiles."
+    },
+    "/users/{userId}/wishlists/{itemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User saved wishlist items."
+    },
+    "/users/{userId}/ai_designs/{aiDesignId}": {
+      "schema": { "$ref": "#/entities/AiDesign" },
+      "description": "User saved AI Room Designer concepts."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public furniture and home decor catalog."
+    },
+    "/interior_designs/{designId}": {
+      "schema": { "$ref": "#/entities/InteriorDesign" },
+      "description": "Public curated interior design gallery."
+    },
+    "/design_packages/{packageId}": {
+      "schema": { "$ref": "#/entities/DesignPackage" },
+      "description": "Public interior design service packages."
+    },
+    "/design_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/DesignProject" },
+      "description": "Customer personalized home design projects."
+    },
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Customer consultation bookings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer furniture and design package orders."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews with admin moderation."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer inquiries and admin responses."
+    },
+    "/newsletter_subscribers/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment verification records."
+    }
+  }
+}

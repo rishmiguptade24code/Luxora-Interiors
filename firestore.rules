@@ -1,0 +1,601 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net - Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================
+    // GLOBAL PRIMITIVES
+    // =========================================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'rishmigupta89@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStringBounded(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // =========================================================
+    // VALIDATION BLUEPRINTS
+    // =========================================================
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'email', 'mobile', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isStringBounded(data.fullName, 1, 120)
+        && isStringBounded(data.email, 3, 180)
+        && (!('mobile' in data) || isStringBounded(data.mobile, 0, 20))
+        && data.role in ['customer', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAddress(data) {
+      return data.keys().hasAll(['userId', 'label', 'recipientName', 'phone', 'line1', 'city', 'state', 'pinCode', 'isDefault', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'label', 'recipientName', 'phone', 'line1', 'city', 'state', 'pinCode', 'isDefault', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isStringBounded(data.label, 1, 40)
+        && isStringBounded(data.recipientName, 1, 120)
+        && isStringBounded(data.phone, 10, 15)
+        && isStringBounded(data.line1, 3, 200)
+        && isStringBounded(data.city, 2, 80)
+        && isStringBounded(data.state, 2, 80)
+        && data.pinCode is string && data.pinCode.size() == 6 && data.pinCode.matches('^[1-9][0-9]{5}$')
+        && data.isDefault is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHomeProfile(data) {
+      return data.keys().hasAll(['userId', 'name', 'propertyType', 'bhkConfig', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'name', 'propertyType', 'bhkConfig', 'preferredStyle', 'colourPalette', 'budgetRange', 'roomsCount', 'totalAreaSqFt', 'notes', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isStringBounded(data.name, 1, 100)
+        && isStringBounded(data.propertyType, 1, 60)
+        && isStringBounded(data.bhkConfig, 1, 40)
+        && (!('preferredStyle' in data) || isStringBounded(data.preferredStyle, 0, 60))
+        && (!('colourPalette' in data) || isStringBounded(data.colourPalette, 0, 80))
+        && (!('budgetRange' in data) || isStringBounded(data.budgetRange, 0, 60))
+        && (!('roomsCount' in data) || (data.roomsCount is int && data.roomsCount >= 0 && data.roomsCount <= 30))
+        && (!('totalAreaSqFt' in data) || (data.totalAreaSqFt is number && data.totalAreaSqFt >= 0 && data.totalAreaSqFt <= 100000))
+        && (!('notes' in data) || isStringBounded(data.notes, 0, 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWishlistItem(data) {
+      return data.keys().hasAll(['userId', 'itemId', 'itemType', 'title', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'itemId', 'itemType', 'title', 'subtitle', 'priceInr', 'imageUrl', 'createdAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isStringBounded(data.itemId, 1, 128)
+        && data.itemType in ['product', 'design', 'package']
+        && isStringBounded(data.title, 1, 180)
+        && (!('subtitle' in data) || isStringBounded(data.subtitle, 0, 120))
+        && (!('priceInr' in data) || (data.priceInr is number && data.priceInr >= 0))
+        && (!('imageUrl' in data) || isStringBounded(data.imageUrl, 0, 500))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCart(data) {
+      return data.keys().hasAll(['userId', 'items', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'items', 'couponCode', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.items is list
+        && data.items.size() <= 30
+        && (data.items.size() == 0 || data.items[0] is map)
+        && (!('couponCode' in data) || isStringBounded(data.couponCode, 0, 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAiDesign(data) {
+      return data.keys().hasAll(['userId', 'title', 'roomCategory', 'style', 'conceptSummary', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'title', 'roomCategory', 'style', 'colourPalette', 'dimensions', 'budget', 'instructions', 'conceptSummary', 'estimatedCostInr', 'hasGeneratedImage', 'materials', 'furnitureRecommendations', 'lightingSuggestions', 'createdAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isStringBounded(data.title, 1, 160)
+        && isStringBounded(data.roomCategory, 1, 60)
+        && isStringBounded(data.style, 1, 60)
+        && (!('colourPalette' in data) || isStringBounded(data.colourPalette, 0, 80))
+        && (!('dimensions' in data) || isStringBounded(data.dimensions, 0, 100))
+        && (!('budget' in data) || isStringBounded(data.budget, 0, 80))
+        && (!('instructions' in data) || isStringBounded(data.instructions, 0, 1000))
+        && isStringBounded(data.conceptSummary, 1, 5000)
+        && (!('estimatedCostInr' in data) || (data.estimatedCostInr is number && data.estimatedCostInr >= 0))
+        && (!('hasGeneratedImage' in data) || data.hasGeneratedImage is bool)
+        && (!('materials' in data) || (data.materials is list && data.materials.size() <= 20 && (data.materials.size() == 0 || data.materials[0] is string)))
+        && (!('furnitureRecommendations' in data) || (data.furnitureRecommendations is list && data.furnitureRecommendations.size() <= 20 && (data.furnitureRecommendations.size() == 0 || data.furnitureRecommendations[0] is string)))
+        && (!('lightingSuggestions' in data) || isStringBounded(data.lightingSuggestions, 0, 800))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidChatConversation(data) {
+      return data.keys().hasAll(['userId', 'title', 'messages', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'title', 'messages', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isStringBounded(data.title, 1, 160)
+        && data.messages is list
+        && data.messages.size() <= 50
+        && (data.messages.size() == 0 || data.messages[0] is map)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'name', 'category', 'priceInr', 'stock', 'material', 'colour', 'imageUrl', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'slug', 'category', 'subCategory', 'roomType', 'priceInr', 'originalPriceInr', 'discountPercent', 'rating', 'reviewCount', 'stock', 'material', 'colour', 'brand', 'dimensions', 'description', 'imageUrl', 'visualTheme', 'featured', 'deleted', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isStringBounded(data.name, 2, 160)
+        && (!('slug' in data) || isStringBounded(data.slug, 1, 160))
+        && isStringBounded(data.category, 1, 60)
+        && (!('subCategory' in data) || isStringBounded(data.subCategory, 0, 60))
+        && (!('roomType' in data) || isStringBounded(data.roomType, 0, 60))
+        && data.priceInr is number && data.priceInr >= 0 && data.priceInr <= 50000000
+        && (!('originalPriceInr' in data) || (data.originalPriceInr is number && data.originalPriceInr >= 0))
+        && (!('discountPercent' in data) || (data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 95))
+        && (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5))
+        && (!('reviewCount' in data) || (data.reviewCount is int && data.reviewCount >= 0))
+        && data.stock is int && data.stock >= 0 && data.stock <= 100000
+        && isStringBounded(data.material, 1, 120)
+        && isStringBounded(data.colour, 1, 80)
+        && (!('brand' in data) || isStringBounded(data.brand, 0, 80))
+        && (!('dimensions' in data) || isStringBounded(data.dimensions, 0, 120))
+        && (!('description' in data) || isStringBounded(data.description, 0, 2000))
+        && isStringBounded(data.imageUrl, 1, 500)
+        && (!('visualTheme' in data) || isStringBounded(data.visualTheme, 0, 60))
+        && (!('featured' in data) || data.featured is bool)
+        && (!('deleted' in data) || data.deleted is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInteriorDesign(data) {
+      return data.keys().hasAll(['id', 'title', 'roomCategory', 'style', 'colourPalette', 'estimatedBudgetInr', 'imageUrl', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'title', 'roomCategory', 'subCategory', 'style', 'colourPalette', 'propertySuitability', 'minAreaSqFt', 'maxAreaSqFt', 'recommendedDimensions', 'estimatedBudgetInr', 'budgetTier', 'description', 'imageUrl', 'materials', 'furnitureSummary', 'lightingSuggestions', 'linkedProductIds', 'popular', 'deleted', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isStringBounded(data.title, 2, 160)
+        && isStringBounded(data.roomCategory, 1, 60)
+        && (!('subCategory' in data) || isStringBounded(data.subCategory, 0, 80))
+        && isStringBounded(data.style, 1, 60)
+        && isStringBounded(data.colourPalette, 1, 80)
+        && (!('propertySuitability' in data) || isStringBounded(data.propertySuitability, 0, 200))
+        && (!('minAreaSqFt' in data) || (data.minAreaSqFt is number && data.minAreaSqFt >= 0))
+        && (!('maxAreaSqFt' in data) || (data.maxAreaSqFt is number && data.maxAreaSqFt >= 0))
+        && (!('recommendedDimensions' in data) || isStringBounded(data.recommendedDimensions, 0, 120))
+        && data.estimatedBudgetInr is number && data.estimatedBudgetInr >= 0
+        && (!('budgetTier' in data) || isStringBounded(data.budgetTier, 0, 60))
+        && (!('description' in data) || isStringBounded(data.description, 0, 2500))
+        && isStringBounded(data.imageUrl, 1, 500)
+        && (!('materials' in data) || (data.materials is list && data.materials.size() <= 20 && (data.materials.size() == 0 || data.materials[0] is string)))
+        && (!('furnitureSummary' in data) || (data.furnitureSummary is list && data.furnitureSummary.size() <= 20 && (data.furnitureSummary.size() == 0 || data.furnitureSummary[0] is string)))
+        && (!('lightingSuggestions' in data) || isStringBounded(data.lightingSuggestions, 0, 500))
+        && (!('linkedProductIds' in data) || (data.linkedProductIds is list && data.linkedProductIds.size() <= 20 && (data.linkedProductIds.size() == 0 || data.linkedProductIds[0] is string)))
+        && (!('popular' in data) || data.popular is bool)
+        && (!('deleted' in data) || data.deleted is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDesignPackage(data) {
+      return data.keys().hasAll(['id', 'name', 'tier', 'priceInr', 'deliveryTimeline', 'available', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'tier', 'description', 'suitablePropertyTypes', 'includedRooms', 'pricingMethod', 'priceInr', 'deliveryTimeline', 'deliverables', 'termsSummary', 'available', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isStringBounded(data.name, 2, 120)
+        && isStringBounded(data.tier, 1, 60)
+        && (!('description' in data) || isStringBounded(data.description, 0, 1500))
+        && (!('suitablePropertyTypes' in data) || isStringBounded(data.suitablePropertyTypes, 0, 200))
+        && (!('includedRooms' in data) || isStringBounded(data.includedRooms, 0, 200))
+        && (!('pricingMethod' in data) || isStringBounded(data.pricingMethod, 0, 120))
+        && data.priceInr is number && data.priceInr >= 0
+        && isStringBounded(data.deliveryTimeline, 1, 100)
+        && (!('deliverables' in data) || (data.deliverables is list && data.deliverables.size() <= 20 && (data.deliverables.size() == 0 || data.deliverables[0] is string)))
+        && (!('termsSummary' in data) || isStringBounded(data.termsSummary, 0, 800))
+        && data.available is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDesignProject(data) {
+      return data.keys().hasAll(['userId', 'projectTitle', 'propertyType', 'bhkConfig', 'style', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'projectTitle', 'propertyType', 'bhkConfig', 'scope', 'rooms', 'style', 'colourPalette', 'budgetRange', 'budgetMaxInr', 'customInstructions', 'selectedDesignId', 'assignedDesigner', 'deliverablesNote', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && isStringBounded(data.projectTitle, 2, 160)
+        && isStringBounded(data.propertyType, 1, 60)
+        && isStringBounded(data.bhkConfig, 1, 40)
+        && (!('scope' in data) || isStringBounded(data.scope, 0, 80))
+        && (!('rooms' in data) || (data.rooms is list && data.rooms.size() <= 20 && (data.rooms.size() == 0 || data.rooms[0] is map)))
+        && isStringBounded(data.style, 1, 60)
+        && (!('colourPalette' in data) || isStringBounded(data.colourPalette, 0, 80))
+        && (!('budgetRange' in data) || isStringBounded(data.budgetRange, 0, 60))
+        && (!('budgetMaxInr' in data) || (data.budgetMaxInr is number && data.budgetMaxInr >= 0))
+        && (!('customInstructions' in data) || isStringBounded(data.customInstructions, 0, 2000))
+        && (!('selectedDesignId' in data) || isStringBounded(data.selectedDesignId, 0, 128))
+        && (!('assignedDesigner' in data) || isStringBounded(data.assignedDesigner, 0, 120))
+        && (!('deliverablesNote' in data) || isStringBounded(data.deliverablesNote, 0, 1500))
+        && data.status in ['draft', 'submitted', 'in_review', 'in_design', 'delivered', 'completed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConsultation(data) {
+      return data.keys().hasAll(['userId', 'bookingRef', 'serviceType', 'fullName', 'email', 'phone', 'preferredDate', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'bookingRef', 'serviceType', 'fullName', 'email', 'phone', 'propertyType', 'bhkConfig', 'roomType', 'roomDimensions', 'budget', 'interiorStyle', 'preferredDate', 'instructions', 'status', 'scheduledSlot', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && isStringBounded(data.bookingRef, 4, 40)
+        && isStringBounded(data.serviceType, 2, 80)
+        && isStringBounded(data.fullName, 2, 120)
+        && isStringBounded(data.email, 3, 180)
+        && isStringBounded(data.phone, 10, 15)
+        && (!('propertyType' in data) || isStringBounded(data.propertyType, 0, 60))
+        && (!('bhkConfig' in data) || isStringBounded(data.bhkConfig, 0, 40))
+        && (!('roomType' in data) || isStringBounded(data.roomType, 0, 80))
+        && (!('roomDimensions' in data) || isStringBounded(data.roomDimensions, 0, 120))
+        && (!('budget' in data) || isStringBounded(data.budget, 0, 80))
+        && (!('interiorStyle' in data) || isStringBounded(data.interiorStyle, 0, 80))
+        && isStringBounded(data.preferredDate, 4, 40)
+        && (!('instructions' in data) || isStringBounded(data.instructions, 0, 1500))
+        && data.status in ['pending', 'approved', 'scheduled', 'completed', 'rejected']
+        && (!('scheduledSlot' in data) || isStringBounded(data.scheduledSlot, 0, 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['userId', 'orderRef', 'customerName', 'orderType', 'items', 'totalInr', 'paymentMethod', 'paymentStatus', 'orderStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'orderRef', 'customerName', 'customerEmail', 'customerPhone', 'shippingAddress', 'pinCode', 'orderType', 'items', 'subtotalInr', 'discountInr', 'couponCode', 'taxInr', 'deliveryInr', 'totalInr', 'deliveryMethod', 'estimatedDelivery', 'paymentMethod', 'paymentStatus', 'orderStatus', 'razorpayOrderId', 'razorpayPaymentId', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && isStringBounded(data.orderRef, 4, 40)
+        && isStringBounded(data.customerName, 1, 120)
+        && (!('customerEmail' in data) || isStringBounded(data.customerEmail, 0, 180))
+        && (!('customerPhone' in data) || isStringBounded(data.customerPhone, 0, 20))
+        && (!('shippingAddress' in data) || isStringBounded(data.shippingAddress, 0, 500))
+        && (!('pinCode' in data) || isStringBounded(data.pinCode, 0, 10))
+        && data.orderType in ['physical', 'package', 'mixed']
+        && data.items is list
+        && data.items.size() >= 1 && data.items.size() <= 30
+        && data.items[0] is map
+        && (!('subtotalInr' in data) || (data.subtotalInr is number && data.subtotalInr >= 0))
+        && (!('discountInr' in data) || (data.discountInr is number && data.discountInr >= 0))
+        && (!('couponCode' in data) || isStringBounded(data.couponCode, 0, 40))
+        && (!('taxInr' in data) || (data.taxInr is number && data.taxInr >= 0))
+        && (!('deliveryInr' in data) || (data.deliveryInr is number && data.deliveryInr >= 0))
+        && data.totalInr is number && data.totalInr >= 0
+        && (!('deliveryMethod' in data) || isStringBounded(data.deliveryMethod, 0, 40))
+        && (!('estimatedDelivery' in data) || isStringBounded(data.estimatedDelivery, 0, 80))
+        && data.paymentMethod in ['razorpay', 'cod']
+        && data.paymentStatus in ['pending', 'paid', 'failed', 'refunded']
+        && data.orderStatus in ['pending', 'placed', 'confirmed', 'processing', 'in_design', 'shipped', 'out_for_delivery', 'delivered', 'cancelled']
+        && (!('razorpayOrderId' in data) || isStringBounded(data.razorpayOrderId, 0, 120))
+        && (!('razorpayPaymentId' in data) || isStringBounded(data.razorpayPaymentId, 0, 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll(['userId', 'orderId', 'orderRef', 'method', 'amountInr', 'status', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'orderId', 'orderRef', 'method', 'razorpayOrderId', 'razorpayPaymentId', 'amountInr', 'status', 'createdAt'])
+        && isValidId(data.userId)
+        && isValidId(data.orderId)
+        && isStringBounded(data.orderRef, 4, 40)
+        && data.method in ['razorpay', 'cod']
+        && (!('razorpayOrderId' in data) || isStringBounded(data.razorpayOrderId, 0, 120))
+        && (!('razorpayPaymentId' in data) || isStringBounded(data.razorpayPaymentId, 0, 120))
+        && data.amountInr is number && data.amountInr >= 0
+        && data.status in ['pending', 'verified', 'refunded', 'failed']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['userId', 'authorName', 'targetType', 'rating', 'comment', 'approved', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'authorName', 'city', 'targetType', 'targetId', 'rating', 'comment', 'approved', 'createdAt'])
+        && isValidId(data.userId)
+        && isStringBounded(data.authorName, 1, 100)
+        && (!('city' in data) || isStringBounded(data.city, 0, 80))
+        && data.targetType in ['product', 'design', 'service']
+        && (!('targetId' in data) || isStringBounded(data.targetId, 0, 128))
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && isStringBounded(data.comment, 3, 1000)
+        && data.approved is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'name', 'email', 'phone', 'subject', 'message', 'status', 'adminReply', 'createdAt'])
+        && (!('userId' in data) || isValidId(data.userId))
+        && isStringBounded(data.name, 2, 120)
+        && isStringBounded(data.email, 3, 180)
+        && (!('phone' in data) || isStringBounded(data.phone, 0, 20))
+        && isStringBounded(data.subject, 2, 160)
+        && isStringBounded(data.message, 5, 2000)
+        && data.status in ['new', 'replied', 'closed']
+        && (!('adminReply' in data) || isStringBounded(data.adminReply, 0, 1500))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidNewsletterSubscriber(data) {
+      return data.keys().hasAll(['email', 'createdAt'])
+        && data.keys().hasOnly(['email', 'createdAt'])
+        && isStringBounded(data.email, 5, 180)
+        && data.createdAt is timestamp;
+    }
+
+    // =========================================================
+    // ADMIN REGISTRY
+    // =========================================================
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(adminId) && isAdmin();
+    }
+
+    // =========================================================
+    // USERS & SUBCOLLECTIONS (PII ISOLATED)
+    // =========================================================
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUser(incoming())
+        && incoming().uid == userId
+        && incoming().role == 'customer'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().role == existing().role && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'mobile', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /addresses/{addressId} {
+        allow get: if isValidId(userId) && isValidId(addressId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(addressId) && isOwner(userId) && isValidAddress(incoming())
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(addressId) && isOwner(userId) && isValidAddress(incoming())
+          && incoming().userId == existing().userId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'recipientName', 'phone', 'line1', 'city', 'state', 'pinCode', 'isDefault', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(addressId) && isOwner(userId);
+      }
+
+      match /home_profiles/{profileId} {
+        allow get: if isValidId(userId) && isValidId(profileId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(profileId) && isOwner(userId) && isValidHomeProfile(incoming())
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(profileId) && isOwner(userId) && isValidHomeProfile(incoming())
+          && incoming().userId == existing().userId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'propertyType', 'bhkConfig', 'preferredStyle', 'colourPalette', 'budgetRange', 'roomsCount', 'totalAreaSqFt', 'notes', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(profileId) && isOwner(userId);
+      }
+
+      match /wishlists/{itemId} {
+        allow get: if isValidId(userId) && isValidId(itemId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(itemId) && isOwner(userId) && isValidWishlistItem(incoming())
+          && incoming().createdAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(itemId) && isOwner(userId);
+      }
+
+      match /carts/{cartId} {
+        allow get: if isValidId(userId) && isValidId(cartId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(cartId) && isOwner(userId) && isValidCart(incoming())
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(cartId) && isOwner(userId) && isValidCart(incoming())
+          && incoming().userId == existing().userId && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['items', 'couponCode', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(cartId) && isOwner(userId);
+      }
+
+      match /ai_designs/{aiDesignId} {
+        allow get: if isValidId(userId) && isValidId(aiDesignId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(aiDesignId) && isOwner(userId) && isValidAiDesign(incoming())
+          && incoming().createdAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(aiDesignId) && isOwner(userId);
+      }
+
+      match /chat_conversations/{convId} {
+        allow get: if isValidId(userId) && isValidId(convId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(convId) && isOwner(userId) && isValidChatConversation(incoming())
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(convId) && isOwner(userId) && isValidChatConversation(incoming())
+          && incoming().userId == existing().userId && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'messages', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(convId) && isOwner(userId);
+      }
+    }
+
+    // =========================================================
+    // PUBLIC CATALOG COLLECTIONS (ADMIN WRITE ONLY)
+    // =========================================================
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isValidId(productId) && isAdmin() && isValidProduct(incoming())
+        && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(productId) && isAdmin() && isValidProduct(incoming())
+        && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    match /interior_designs/{designId} {
+      allow get: if isValidId(designId);
+      allow list: if true;
+      allow create: if isValidId(designId) && isAdmin() && isValidInteriorDesign(incoming())
+        && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(designId) && isAdmin() && isValidInteriorDesign(incoming())
+        && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(designId) && isAdmin();
+    }
+
+    match /design_packages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+      allow create: if isValidId(packageId) && isAdmin() && isValidDesignPackage(incoming())
+        && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(packageId) && isAdmin() && isValidDesignPackage(incoming())
+        && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(packageId) && isAdmin();
+    }
+
+    // =========================================================
+    // TRANSACTIONAL & PROJECT COLLECTIONS
+    // =========================================================
+    match /design_projects/{projectId} {
+      allow get: if isValidId(projectId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(projectId) && isSignedIn() && isValidDesignProject(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().status in ['draft', 'submitted']
+        && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) && isSignedIn() && isValidDesignProject(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid
+            && !(existing().status in ['delivered', 'completed'])
+            && incoming().status in ['draft', 'submitted']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['projectTitle', 'rooms', 'style', 'colourPalette', 'budgetRange', 'budgetMaxInr', 'customInstructions', 'selectedDesignId', 'status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    match /consultations/{consultationId} {
+      allow get: if isValidId(consultationId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(consultationId) && isSignedIn() && isValidConsultation(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(consultationId) && isSignedIn() && isValidConsultation(incoming())
+        && incoming().userId == existing().userId
+        && incoming().bookingRef == existing().bookingRef
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid
+            && existing().status == 'pending'
+            && incoming().status == 'pending'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['preferredDate', 'instructions', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(consultationId) && isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(orderId) && isSignedIn() && isValidOrder(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().paymentStatus == 'pending'
+        && incoming().orderStatus in ['pending', 'placed']
+        && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId) && isSignedIn() && isValidOrder(incoming())
+        && incoming().userId == existing().userId
+        && incoming().orderRef == existing().orderRef
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid
+            && !(existing().orderStatus in ['shipped', 'out_for_delivery', 'delivered', 'cancelled'])
+            && (
+              (incoming().orderStatus == 'cancelled' && incoming().paymentStatus == existing().paymentStatus && incoming().diff(existing()).affectedKeys().hasOnly(['orderStatus', 'updatedAt'])) ||
+              (existing().paymentMethod == 'razorpay' && existing().paymentStatus == 'pending' && incoming().paymentStatus == 'paid' && isStringBounded(incoming().razorpayPaymentId, 6, 120) && incoming().orderStatus == 'confirmed' && incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'orderStatus', 'razorpayOrderId', 'razorpayPaymentId', 'updatedAt'])) ||
+              (existing().paymentMethod == 'razorpay' && existing().paymentStatus == 'pending' && incoming().paymentStatus == 'failed' && incoming().orderStatus == existing().orderStatus && incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'razorpayOrderId', 'updatedAt']))
+            )
+          )
+        );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(paymentId) && isSignedIn() && isValidPayment(incoming())
+        && incoming().userId == request.auth.uid
+        && exists(/databases/$(database)/documents/orders/$(incoming().orderId))
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(paymentId) && isAdmin() && isValidPayment(incoming())
+        && incoming().userId == existing().userId && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(paymentId) && isAdmin();
+    }
+
+    // =========================================================
+    // REVIEWS, CONTACT & NEWSLETTER
+    // =========================================================
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().approved == true || isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if resource.data.approved == true || isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(reviewId) && isSignedIn() && isValidReview(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().approved == false
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(reviewId) && isAdmin() && isValidReview(incoming())
+        && incoming().userId == existing().userId && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    match /contact_messages/{messageId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(messageId) && isSignedIn() && isValidContactMessage(incoming())
+        && (!('userId' in incoming()) || incoming().userId == request.auth.uid)
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(messageId) && isAdmin() && isValidContactMessage(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    match /newsletter_subscribers/{subId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(subId) && isSignedIn() && isValidNewsletterSubscriber(incoming())
+        && incoming().createdAt == request.time;
+      allow delete: if isValidId(subId) && isAdmin();
+    }
+  }
+}

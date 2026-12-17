@@ -1,0 +1,6 @@
+{
+  "name": "LUXORA INTERIORS",
+  "description": "Luxury home interior design, personalized room customization, AI room designer, and curated furniture e-commerce platform for Indian homes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

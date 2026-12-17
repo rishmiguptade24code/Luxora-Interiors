@@ -1,0 +1,1367 @@
+# MASTER PROMPT: BUILD A COMPLETE LUXURY INTERIOR DESIGN, HOME CUSTOMIZATION AND FURNITURE E-COMMERCE PLATFORM
+
+You are an expert full-stack software development team consisting of:
+- Senior UI/UX designers.
+- Frontend developers.
+- Backend developers.
+- Database architects.
+- AI engineers.
+- E-commerce developers.
+- Security engineers.
+- Software testers.
+
+Your task is to DESIGN AND BUILD a complete, advanced, fully functional, premium-quality website called:
+
+LUXORA INTERIORS
+
+IMPORTANT: I do not want a static website, basic template, frontend-only demo, incomplete MVP or non-functional prototype.
+
+I want a complete full-stack application with working frontend, backend, database, authentication, personalized interior design selection, product shopping, payments, order management, AI features and admin dashboard.
+
+Build the actual application in the current Google AI Studio project. Do not merely describe the implementation or provide code snippets without integrating them into the project.
+
+==================================================
+PART 1: WEBSITE CONCEPT
+==================================================
+
+LUXORA INTERIORS is a complete luxury home interior design and furniture shopping platform.
+
+The main purpose is to help customers design their homes according to their personal preferences, home dimensions, room types, lifestyle and budget.
+
+The platform must combine:
+
+1. Home Interior Design Marketplace.
+2. Personalized Room Design Selection.
+3. Full Home Design Packages.
+4. Furniture and Home Decor E-commerce Store.
+5. AI-Powered Room Designer.
+6. Interior Design Consultation Booking.
+7. Complete Order and Customer Management.
+
+The website must allow customers to:
+
+- Explore different home interior designs.
+- Select designs according to their home type.
+- Choose designs for individual rooms.
+- Select their preferred interior style.
+- Enter room dimensions.
+- Select their budget.
+- Compare multiple designs.
+- View estimated design costs.
+- Purchase interior design packages.
+- Purchase furniture and home decor materials.
+- Customize their room design preferences.
+- Upload room photographs for AI redesign.
+- Save their favourite designs.
+- Book professional interior design services.
+- Track their orders and design projects.
+
+The website should work like a combination of a premium interior design company, an interior design marketplace and a furniture shopping platform.
+
+Target audience: Indian customers.
+
+Use INR (₹), Indian addresses, Indian PIN codes, Indian mobile number formats and India-friendly checkout.
+
+==================================================
+PART 2: STRICT VISUAL DESIGN REFERENCE
+==================================================
+
+I am providing an interior design reference image.
+
+Use this image as the primary visual inspiration for the entire website.
+
+DO NOT copy the reference image exactly.
+
+Recreate its luxury atmosphere, branding style, colour identity, typography, photography direction and premium appearance in a modern website layout.
+
+STRICT COLOUR PALETTE:
+
+- Deep Forest Green: #07130D
+- Luxury Black: #050705
+- Dark Emerald Green: #10251A
+- Olive Green: #263B29
+- Metallic Gold: #C99A42
+- Champagne Gold: #E8C77E
+- Warm Ivory: #F3EBDD
+- Muted Grey: #BDB8AA
+
+COLOUR USAGE:
+
+- Use approximately 70–80% dark forest green, emerald green and black across the brand's visual identity.
+- Use metallic gold for buttons, icons, borders, headings, separators and highlights.
+- Use ivory for readable text.
+- Use occasional light backgrounds only when needed for product photography and visual hierarchy.
+- Never make the website look like a generic white-background furniture store.
+
+DESIGN LANGUAGE:
+
+- Luxury interior design aesthetic.
+- Elegant serif typography.
+- Premium editorial layouts.
+- Large cinematic room photographs.
+- Metallic gold details.
+- Thin gold decorative borders.
+- Subtle botanical decorations.
+- Smooth page transitions.
+- Beautiful hover animations.
+- Premium image galleries.
+- Elegant product cards.
+- Sophisticated gold gradient buttons.
+
+Use Playfair Display or Cormorant Garamond for headings and Inter for body text.
+
+The logo should feature a custom LI monogram with elegant gold lettering.
+
+Maintain the same visual identity across all pages, including shopping, AI tools, user dashboard and admin panel.
+
+==================================================
+PART 3: TECHNOLOGY STACK
+==================================================
+
+Use the following architecture:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Framer Motion.
+- Lucide React.
+
+Backend:
+- Node.js.
+- Express.js.
+- REST API architecture.
+
+Database:
+- Supabase PostgreSQL or Firebase Firestore.
+- Select one as the primary database.
+- Implement actual database operations.
+
+Authentication:
+- Supabase Auth or Firebase Authentication.
+- Email/password login.
+- Google sign-in if supported.
+- Password reset.
+- Protected routes.
+- Role-based permissions.
+
+AI:
+- Google Gemini API.
+- Supported image generation integration for room redesign.
+
+Payment:
+- Razorpay test mode initially.
+
+Storage:
+- Supabase Storage or Firebase Storage.
+
+Use environment variables for all credentials.
+
+Keep private API keys on the server.
+
+Create an .env.example file.
+
+If the chosen Google AI Studio environment provides a different supported backend architecture, adapt the implementation while preserving all functionality.
+
+==================================================
+PART 4: COMPLETE WEBSITE NAVIGATION
+==================================================
+
+Create a premium sticky navigation bar.
+
+Navigation:
+
+1. Home
+2. Explore Designs
+3. Design Your Home
+4. AI Room Designer
+5. Shop
+6. Services
+7. About Us
+8. Contact
+
+Additional icons:
+
+- Global Search.
+- Wishlist.
+- Shopping Cart.
+- User Account.
+
+Create dropdown navigation.
+
+EXPLORE DESIGNS dropdown:
+- Living Room.
+- Bedroom.
+- Kitchen.
+- Dining Room.
+- Bathroom.
+- Balcony.
+- Home Office.
+- Kids Room.
+- Full Home Interiors.
+
+SHOP dropdown:
+- Furniture.
+- Bedroom Decor.
+- Living Room Decor.
+- Kitchen Accessories.
+- Lighting.
+- Wall Decor.
+- Curtains and Rugs.
+- Bathroom Accessories.
+
+Make navigation fully functional on desktop, tablet and mobile.
+
+==================================================
+PART 5: HOMEPAGE
+==================================================
+
+Create an impressive luxury homepage.
+
+HERO SECTION:
+
+Use a large premium living room photograph.
+
+Headline:
+
+"Transform Your House Into Your Dream Home."
+
+Subheading:
+
+"Discover extraordinary interior designs, personalize every space and shop beautiful furniture and decor with LUXORA."
+
+Primary buttons:
+- Design My Home.
+- Explore Interiors.
+- Shop Collection.
+
+Include elegant gold animated elements and a subtle image transition.
+
+SECTION 2: INTRODUCTION
+
+Heading:
+"Luxury Is in Every Detail."
+
+Introduce the brand's philosophy of creating personalized and beautiful living spaces.
+
+Show three highlights:
+- Personalized Interiors.
+- Premium Furniture.
+- Complete Home Solutions.
+
+SECTION 3: DESIGN YOUR HOME
+
+Create a prominent interactive section.
+
+Headline:
+"Your Home. Your Style. Your Design."
+
+Buttons:
+- Design My Full Home.
+- Design an Individual Room.
+
+SECTION 4: EXPLORE BY ROOM
+
+Create large image cards for:
+
+- Living Room.
+- Bedroom.
+- Modular Kitchen.
+- Dining Room.
+- Bathroom.
+- Balcony.
+- Home Office.
+- Kids Room.
+
+Every card should open the corresponding design category.
+
+SECTION 5: POPULAR INTERIOR DESIGNS
+
+Show popular designs with:
+- Design photographs.
+- Design name.
+- Interior style.
+- Room category.
+- Estimated budget.
+- View Details.
+- Save Design.
+
+SECTION 6: SHOP OUR COLLECTION
+
+Display:
+- Featured Sofas.
+- Luxury Beds.
+- Modern Lighting.
+- Kitchen Accessories.
+- Home Decor.
+- Wardrobes.
+
+SECTION 7: AI ROOM DESIGNER PROMOTION
+
+Headline:
+"See Your Dream Room Before You Create It."
+
+Button:
+"Try AI Room Designer."
+
+SECTION 8: OUR SERVICES
+
+Display professional interior services.
+
+SECTION 9: HOW IT WORKS
+
+Explain the complete customer journey using attractive illustrated steps.
+
+SECTION 10: TESTIMONIALS
+
+Create review cards with ratings and customer feedback.
+
+Use clearly identified demonstration content until real customer reviews exist.
+
+SECTION 11: FOOTER
+
+Include:
+- Brand logo.
+- About.
+- Services.
+- Shop.
+- Contact.
+- Privacy Policy.
+- Terms and Conditions.
+- Return Policy.
+- Social links.
+- Newsletter.
+
+==================================================
+PART 6: DESIGN YOUR HOME - MOST IMPORTANT FEATURE
+==================================================
+
+Create a dedicated page called:
+
+"DESIGN YOUR HOME"
+
+This is the central feature of the entire platform.
+
+The customer should be able to customize their home design according to their actual requirements.
+
+Create an attractive multi-step home design wizard.
+
+STEP 1: SELECT PROPERTY TYPE
+
+Options:
+- Apartment.
+- Independent House.
+- Villa.
+- Studio Apartment.
+- Duplex.
+- Custom Property.
+
+STEP 2: SELECT HOME CONFIGURATION
+
+Options:
+- 1 BHK.
+- 2 BHK.
+- 3 BHK.
+- 4 BHK.
+- 5 BHK.
+- Custom Home.
+
+STEP 3: SELECT WHAT NEEDS TO BE DESIGNED
+
+Options:
+- Entire Home.
+- Living Room Only.
+- Bedroom Only.
+- Kitchen Only.
+- Bathroom Only.
+- Dining Room Only.
+- Multiple Rooms.
+- Custom Selection.
+
+If the customer selects Entire Home, show the relevant rooms.
+
+Allow the customer to select or deselect individual rooms.
+
+STEP 4: ENTER ROOM INFORMATION
+
+For every selected room, allow the customer to provide:
+
+- Room name.
+- Length.
+- Width.
+- Height (optional).
+- Room size in square feet.
+- Number of doors.
+- Number of windows.
+- Existing furniture.
+- Additional requirements.
+
+Allow customers to enter measurements manually.
+
+Provide an easy-to-understand measurement guide.
+
+STEP 5: SELECT INTERIOR STYLE
+
+Show visual style cards with photographs.
+
+Options:
+
+- Modern Luxury.
+- Contemporary.
+- Minimalist.
+- Scandinavian.
+- Traditional Indian.
+- Modern Indian.
+- Classic.
+- Industrial.
+- Bohemian.
+- Japandi.
+- Mediterranean.
+- Royal Luxury.
+
+Every style card should have an image and short explanation.
+
+STEP 6: SELECT COLOUR THEME
+
+Allow customers to select preferred colour combinations.
+
+Examples:
+- Beige and Gold.
+- Emerald Green and Gold.
+- White and Wooden.
+- Grey and Silver.
+- Brown and Cream.
+- Black and Gold.
+- Earthy Natural Tones.
+- Custom Palette.
+
+STEP 7: SELECT BUDGET
+
+Provide budget ranges in Indian Rupees.
+
+For example:
+
+- Under ₹50,000.
+- ₹50,000–₹1,00,000.
+- ₹1,00,000–₹3,00,000.
+- ₹3,00,000–₹5,00,000.
+- ₹5,00,000–₹10,00,000.
+- ₹10,00,000–₹20,00,000.
+- Above ₹20,00,000.
+- Custom Budget.
+
+Make clear that the final cost depends on actual dimensions, materials, product selection and installation requirements.
+
+STEP 8: ADD ADDITIONAL PREFERENCES
+
+Allow customers to enter custom instructions.
+
+Example:
+"I want a luxury modern bedroom with wooden flooring, beige walls, a king-size bed, warm lighting and a spacious wardrobe."
+
+Allow the customer to upload:
+- Current room photographs.
+- Reference interior photographs.
+- Inspiration images.
+
+STEP 9: SHOW PERSONALIZED DESIGNS
+
+Use the customer's selected preferences to retrieve matching interior designs from the database.
+
+Show relevant design recommendations.
+
+Every recommended design card must show:
+
+- Design photograph.
+- Design name.
+- Room type.
+- Interior style.
+- Approximate room size suitability.
+- Estimated budget.
+- Materials.
+- View Details.
+- Compare.
+- Save to Wishlist.
+
+IMPORTANT:
+
+Recommendations must actually use the customer's selections.
+
+Do not show the same generic designs regardless of customer preferences.
+
+Provide filters to refine the recommendations.
+
+STEP 10: DESIGN SELECTION
+
+When the customer selects a design, open its detailed page.
+
+Allow them to:
+- View multiple images.
+- Examine the design.
+- Review materials.
+- View estimated cost.
+- See furniture recommendations.
+- See matching decor products.
+- Purchase the design package.
+- Book a consultation.
+
+The customer must be able to return to previous steps and change preferences.
+
+Save the configuration for logged-in users.
+
+==================================================
+PART 7: INTERIOR DESIGN MARKETPLACE
+==================================================
+
+Build a complete room-wise interior design gallery.
+
+A. LIVING ROOM DESIGNS
+
+- Modern Luxury Living Room.
+- Minimalist Living Room.
+- Contemporary Living Room.
+- Scandinavian Living Room.
+- Traditional Indian Living Room.
+- Small Living Room.
+- Premium Apartment Living Room.
+- Open Concept Living Room.
+
+B. BEDROOM DESIGNS
+
+- Master Bedroom.
+- Luxury Bedroom.
+- Minimalist Bedroom.
+- Small Bedroom.
+- Modern Bedroom.
+- Kids Bedroom.
+- Guest Bedroom.
+- Couple Bedroom.
+- Wardrobe Integrated Bedroom.
+
+C. KITCHEN DESIGNS
+
+- L-Shaped Modular Kitchen.
+- U-Shaped Modular Kitchen.
+- Straight Kitchen.
+- Parallel Kitchen.
+- Island Kitchen.
+- Open Kitchen.
+- Small Kitchen.
+- Luxury Modular Kitchen.
+- Modern Indian Kitchen.
+
+D. BATHROOM DESIGNS
+
+- Modern Bathroom.
+- Luxury Bathroom.
+- Small Bathroom.
+- Minimalist Bathroom.
+- Contemporary Bathroom.
+
+E. OTHER SPACES
+
+- Dining Room.
+- Balcony.
+- Home Office.
+- Entrance.
+- Foyer.
+- Walk-in Wardrobe.
+- Kids Study Room.
+
+Each category must contain multiple relevant design entries.
+
+Create a separate details page for every design.
+
+DESIGN DETAILS MUST INCLUDE:
+
+- Large image gallery.
+- Interior design name.
+- Design description.
+- Room category.
+- Design style.
+- Recommended room dimensions.
+- Material list.
+- Furniture list.
+- Lighting suggestions.
+- Colour palette.
+- Approximate project budget.
+- Related decor products.
+- Related designs.
+- Save Design.
+- Purchase Design Package.
+- Request Consultation.
+
+==================================================
+PART 8: DESIGN PACKAGE PURCHASING
+==================================================
+
+Customers must be able to purchase interior design services and packages.
+
+Create these package types:
+
+1. Basic Design Package.
+2. Premium Design Package.
+3. Luxury Design Package.
+4. Complete Home Interior Package.
+5. Individual Room Design Package.
+6. Custom Design Package.
+
+Each package must have:
+
+- Package name.
+- Description.
+- Suitable property type.
+- Included rooms.
+- Services included.
+- Design deliverables.
+- Pricing method.
+- Estimated delivery timeline.
+- Terms and conditions.
+
+Example deliverables:
+
+- Space planning.
+- 2D layout.
+- 3D design visualizations, where available.
+- Colour palette.
+- Furniture recommendations.
+- Material recommendations.
+- Shopping list.
+- Design consultation.
+
+Allow customers to select a package and submit project requirements.
+
+IMPORTANT:
+
+Distinguish between purchasing a digital design service and purchasing physical furniture.
+
+Do not promise installation or execution unless the service is actually available.
+
+Allow admins to manage packages, prices and availability.
+
+==================================================
+PART 9: SHOP THIS LOOK - ESSENTIAL FEATURE
+==================================================
+
+This feature connects interior design with shopping.
+
+Every interior design detail page must have a button:
+
+"SHOP THIS LOOK"
+
+When customers click it, display the actual furniture and decor products associated with that design.
+
+Example:
+
+If the customer selects a luxury bedroom design, display:
+
+- King Size Bed.
+- Bedside Tables.
+- Wardrobe.
+- Bedroom Chandelier.
+- Bedside Lamps.
+- Curtains.
+- Bedsheets.
+- Cushions.
+- Wall Art.
+- Bedroom Rug.
+
+For a kitchen design, display:
+
+- Kitchen Cabinets.
+- Modular Storage.
+- Countertop Materials.
+- Kitchen Lights.
+- Bar Stools.
+- Kitchen Organizers.
+- Faucets.
+- Accessories.
+
+For a living room design, display:
+
+- Sofa.
+- Coffee Table.
+- TV Unit.
+- Side Tables.
+- Rugs.
+- Curtains.
+- Floor Lamps.
+- Wall Art.
+- Decorative Accessories.
+
+Features:
+
+- Add individual products to cart.
+- Select multiple products.
+- Add the complete collection to cart.
+- Display individual prices.
+- Calculate the combined price.
+- Save the collection.
+- Allow substitutions when products are unavailable.
+
+Only show products actually linked to the selected design in the database.
+
+==================================================
+PART 10: COMPLETE FURNITURE AND HOME DECOR STORE
+==================================================
+
+Create a full e-commerce shopping section.
+
+PRODUCT CATEGORIES:
+
+LIVING ROOM:
+- Sofas.
+- Sectional Sofas.
+- Coffee Tables.
+- TV Units.
+- Recliners.
+- Side Tables.
+- Bookshelves.
+- Rugs.
+- Wall Art.
+
+BEDROOM:
+- Beds.
+- Wardrobes.
+- Dressing Tables.
+- Bedside Tables.
+- Mattresses.
+- Bedside Lamps.
+- Bedsheets.
+- Curtains.
+- Cushions.
+- Mirrors.
+
+KITCHEN:
+- Modular Kitchen Cabinets.
+- Kitchen Organizers.
+- Kitchen Storage.
+- Dining Sets.
+- Bar Stools.
+- Kitchen Shelves.
+- Pendant Lights.
+- Faucets.
+- Kitchen Accessories.
+
+LIGHTING:
+- Chandeliers.
+- Pendant Lights.
+- Table Lamps.
+- Floor Lamps.
+- Wall Lights.
+- Ceiling Lights.
+
+HOME DECOR:
+- Paintings.
+- Wall Art.
+- Mirrors.
+- Vases.
+- Decorative Plants.
+- Planters.
+- Clocks.
+- Cushions.
+- Curtains.
+- Carpets.
+- Decorative Accessories.
+
+BATHROOM:
+- Vanity Units.
+- Bathroom Mirrors.
+- Storage Cabinets.
+- Shelves.
+- Bathroom Accessories.
+- Fixtures.
+
+OTHER FURNITURE:
+- Dining Tables.
+- Chairs.
+- Study Tables.
+- Office Chairs.
+- Shoe Racks.
+- Console Tables.
+- Storage Units.
+
+PRODUCT LISTING:
+
+Every product card must show:
+
+- Relevant product photograph.
+- Product name.
+- Price in INR.
+- Discount, if applicable.
+- Rating.
+- Availability.
+- Wishlist.
+- Add to Cart.
+- View Details.
+
+FILTERS:
+
+- Product Category.
+- Price Range.
+- Material.
+- Colour.
+- Brand.
+- Ratings.
+- Availability.
+
+SORTING:
+
+- Price Low to High.
+- Price High to Low.
+- Popularity.
+- New Arrivals.
+- Best Rated.
+
+PRODUCT DETAIL PAGE:
+
+- Multiple product images.
+- Product name.
+- Price.
+- Description.
+- Materials.
+- Dimensions.
+- Colour variants.
+- Specifications.
+- Stock status.
+- Quantity selection.
+- Delivery PIN code checker.
+- Add to Cart.
+- Buy Now.
+- Wishlist.
+- Related Products.
+
+==================================================
+PART 11: AI ROOM DESIGNER
+==================================================
+
+Create an advanced AI-powered room redesign system.
+
+PAGE TITLE:
+
+"DESIGN YOUR SPACE WITH AI"
+
+The customer can:
+
+1. Upload an existing room photograph.
+2. Select room category.
+3. Select preferred interior style.
+4. Choose colour palette.
+5. Enter room dimensions.
+6. Enter budget.
+7. Provide custom instructions.
+
+Example:
+
+"Redesign my small bedroom in a luxurious modern style with warm beige walls, wooden furniture, golden lights and a large wardrobe."
+
+Use Gemini for understanding the requirements and producing a structured design recommendation.
+
+Use a supported image generation API for actual redesigned room images when configured.
+
+The generated design should preserve the original room's basic layout and recognizable architectural features as far as possible.
+
+RESULT PAGE:
+
+- Generated image.
+- Design description.
+- Colour palette.
+- Furniture recommendations.
+- Material suggestions.
+- Lighting suggestions.
+- Estimated cost.
+- Related shopping products.
+- Save Design.
+- Purchase Design Service.
+- Book Consultation.
+
+If image generation is not configured, show a clearly labelled text-based design concept. Never display a fake generated image.
+
+==================================================
+PART 12: AI INTERIOR DESIGN CHATBOT
+==================================================
+
+Create a floating AI assistant called:
+
+"LUXORA AI DESIGN EXPERT"
+
+The chatbot should answer questions such as:
+
+- Suggest a design for my 2BHK.
+- Which interior is best for a small bedroom?
+- Suggest a modular kitchen under ₹2 lakh.
+- Which sofa will suit my living room?
+- Suggest a luxury bedroom under ₹1 lakh.
+- How should I decorate my balcony?
+- What furniture is suitable for a small apartment?
+
+It should use website product and design data to recommend actual available items.
+
+Include:
+- Conversation history.
+- Suggested questions.
+- Product links.
+- Design links.
+- Budget-based suggestions.
+
+Connect Gemini through a secure backend.
+
+==================================================
+PART 13: USER AUTHENTICATION AND CUSTOMER DASHBOARD
+==================================================
+
+Implement complete authentication.
+
+Registration:
+- Full Name.
+- Email.
+- Mobile Number.
+- Password.
+- Confirm Password.
+
+Include:
+- Login.
+- Signup.
+- Forgot Password.
+- Reset Password.
+- Google Login if supported.
+- Logout.
+
+CUSTOMER DASHBOARD:
+
+Create a beautiful premium dashboard with:
+
+1. My Profile.
+2. My Home Details.
+3. My Design Projects.
+4. My Purchased Design Packages.
+5. My Orders.
+6. Track Orders.
+7. My Wishlist.
+8. Saved Interior Designs.
+9. AI Generated Designs.
+10. Consultation Bookings.
+11. Saved Addresses.
+12. Account Settings.
+
+Allow customers to manage their saved home dimensions and design preferences.
+
+==================================================
+PART 14: CART AND CHECKOUT
+==================================================
+
+Create a fully working shopping cart.
+
+Support:
+- Physical products.
+- Furniture collections.
+- Design service packages.
+
+Cart functionality:
+
+- Add to Cart.
+- Remove Item.
+- Change Quantity.
+- Update Prices.
+- Calculate Subtotal.
+- Apply Discount.
+- Calculate Delivery Charges.
+- Calculate Final Total.
+
+CHECKOUT:
+
+1. Customer Details.
+2. Delivery Address.
+3. Delivery Method.
+4. Payment Method.
+5. Order Summary.
+6. Payment Confirmation.
+
+Payment options:
+- Razorpay test mode.
+- Cash on Delivery for eligible physical products.
+
+Design service purchases should have their own booking/project initiation workflow.
+
+After payment:
+- Verify transaction on backend.
+- Generate order reference.
+- Save transaction.
+- Save order details.
+- Update stock where applicable.
+- Display confirmation.
+- Show order in customer dashboard.
+
+Do not mark orders as paid without verified payment.
+
+==================================================
+PART 15: CONSULTATION AND PROJECT BOOKING
+==================================================
+
+Create a consultation booking system.
+
+Available services:
+
+- Complete Home Interior.
+- Living Room Design.
+- Bedroom Design.
+- Modular Kitchen.
+- Bathroom Design.
+- Space Planning.
+- Furniture Selection.
+- Home Renovation.
+
+Booking fields:
+
+- Full Name.
+- Email.
+- Phone.
+- Property Type.
+- BHK Configuration.
+- Room Type.
+- Room Dimensions.
+- Budget.
+- Interior Style.
+- Preferred Date.
+- Additional Instructions.
+
+Save booking in the database.
+
+Generate booking reference ID.
+
+Display booking status in the customer dashboard.
+
+Admin must be able to approve, reject, schedule and update bookings.
+
+==================================================
+PART 16: ADMIN DASHBOARD
+==================================================
+
+Build a separate, secure admin dashboard.
+
+Only authorized administrators can access it.
+
+DASHBOARD OVERVIEW:
+
+- Total Customers.
+- Total Products.
+- Total Interior Designs.
+- Total Orders.
+- Revenue.
+- Pending Consultations.
+- Recent Activity.
+
+PRODUCT MANAGEMENT:
+
+- Create Product.
+- Edit Product.
+- Delete Product.
+- Upload Images.
+- Update Price.
+- Manage Inventory.
+- Manage Categories.
+
+DESIGN MANAGEMENT:
+
+- Add Interior Design.
+- Edit Design.
+- Upload Images.
+- Assign Room Type.
+- Set Interior Style.
+- Add Materials.
+- Set Estimated Budget.
+- Link Products to Designs.
+
+PACKAGE MANAGEMENT:
+
+- Create Design Packages.
+- Edit Package Pricing.
+- Update Deliverables.
+- Manage Availability.
+
+ORDER MANAGEMENT:
+
+- View Orders.
+- Update Status.
+- Verify Payment Records.
+- Manage Shipping.
+- Process Eligible Cancellations and Refunds.
+
+PROJECT MANAGEMENT:
+
+- View Customer Projects.
+- Review Requirements.
+- Assign Designer.
+- Update Project Status.
+- Add Design Deliverables.
+
+CUSTOMER MANAGEMENT:
+
+- View Customers.
+- Manage Accounts.
+- View Customer Orders.
+- View Customer Projects.
+
+CONSULTATION MANAGEMENT:
+
+- View Bookings.
+- Approve or Reject.
+- Schedule Meetings.
+- Update Status.
+
+REVIEW MANAGEMENT:
+
+- View Reviews.
+- Moderate Reviews.
+
+CONTACT MANAGEMENT:
+
+- View Inquiries.
+- Manage Responses.
+
+Implement secure backend role-based authorization.
+
+==================================================
+PART 17: DATABASE ARCHITECTURE
+==================================================
+
+Create a properly structured database.
+
+Required entities:
+
+1. users
+2. user_addresses
+3. home_profiles
+4. home_rooms
+5. products
+6. product_categories
+7. product_images
+8. interior_designs
+9. design_categories
+10. design_packages
+11. design_package_items
+12. design_products
+13. customer_design_projects
+14. project_rooms
+15. consultations
+16. carts
+17. cart_items
+18. wishlists
+19. orders
+20. order_items
+21. payments
+22. ai_generated_designs
+23. chat_conversations
+24. reviews
+25. contact_messages
+26. newsletter_subscribers
+
+Include:
+
+- Primary keys.
+- Foreign keys.
+- Relationships.
+- Timestamps.
+- Data validation.
+- Appropriate database indexes.
+- Access policies.
+
+Seed the database with realistic demonstration content.
+
+Minimum initial content:
+
+- 40 furniture and decor products.
+- 30 interior design entries.
+- 8 room categories.
+- 6 interior styles.
+- 4 design packages.
+
+Use different relevant photographs for different products and interior designs.
+
+Never use the same unrelated image for all cards.
+
+==================================================
+PART 18: SEARCH, WISHLIST AND PERSONALIZATION
+==================================================
+
+GLOBAL SEARCH:
+
+Search:
+- Interior designs.
+- Room types.
+- Furniture.
+- Decor products.
+- Services.
+- Design packages.
+
+Add search suggestions and categorized results.
+
+WISHLIST:
+
+Users can save:
+- Interior designs.
+- Furniture.
+- Decor products.
+- Design packages.
+
+PERSONALIZATION:
+
+Use customer preferences to recommend:
+- Relevant interior designs.
+- Similar products.
+- Matching collections.
+- Budget-friendly alternatives.
+
+==================================================
+PART 19: DESIGN QUALITY AND RESPONSIVENESS
+==================================================
+
+Make the website look like a professional luxury interior design company.
+
+Implement:
+
+- Smooth animations.
+- Image hover effects.
+- Scroll animations.
+- Elegant modals.
+- Responsive navigation.
+- Premium loaders.
+- Toast notifications.
+- Skeleton loading.
+- Form validation.
+- Error messages.
+- Beautiful empty states.
+- 404 page.
+- Accessible forms.
+
+Responsive support:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Maintain the same forest-green, black and metallic-gold brand identity everywhere.
+
+==================================================
+PART 20: SECURITY
+==================================================
+
+Implement:
+
+- Secure authentication.
+- Password hashing through the authentication provider.
+- Backend authorization.
+- Input validation.
+- Protected APIs.
+- Secure uploads.
+- Database security rules.
+- Payment verification.
+- Rate limiting.
+- Environment variable protection.
+- Safe error handling.
+
+Never expose secret API keys in frontend code.
+
+Never trust frontend-only admin checks or payment confirmation.
+
+==================================================
+PART 21: FINAL TESTING
+==================================================
+
+Test the complete customer journey.
+
+TEST 1:
+Register a new customer and log in.
+
+TEST 2:
+Select a 2BHK home.
+
+TEST 3:
+Select living room, bedroom and kitchen.
+
+TEST 4:
+Enter dimensions and budget.
+
+TEST 5:
+Select modern luxury style and emerald-green colour palette.
+
+TEST 6:
+View personalized design recommendations.
+
+TEST 7:
+Open a design detail page.
+
+TEST 8:
+Click Shop This Look.
+
+TEST 9:
+Add furniture and decor products to cart.
+
+TEST 10:
+Purchase a design package using the configured test payment workflow.
+
+TEST 11:
+Book an interior design consultation.
+
+TEST 12:
+Upload a room photograph and use AI design functionality when configured.
+
+TEST 13:
+View orders, saved designs and bookings in the customer dashboard.
+
+TEST 14:
+Log in as an authorized administrator.
+
+TEST 15:
+Add a product, edit a design, update order status and manage a consultation.
+
+TEST 16:
+Verify mobile responsiveness.
+
+TEST 17:
+Check navigation, forms, APIs, database operations and browser console errors.
+
+Fix all major errors found during testing.
+
+==================================================
+PART 22: FINAL EXECUTION INSTRUCTIONS
+==================================================
+
+MOST IMPORTANT:
+
+1. Actually build the complete application.
+2. Do not stop after designing the homepage.
+3. Do not create static pages without functionality.
+4. Implement the complete customer journey.
+5. Make interior design selection dependent on customer requirements.
+6. Make room-wise design categories functional.
+7. Connect interior designs to real product records through Shop This Look.
+8. Implement actual shopping cart and order functionality.
+9. Implement design package purchasing.
+10. Implement consultation booking.
+11. Implement customer accounts and dashboards.
+12. Implement the admin panel.
+13. Connect the database.
+14. Integrate Gemini securely.
+15. Integrate image generation when supported and configured.
+16. Implement real payment verification when payment credentials are configured.
+17. Use relevant, high-quality interior and furniture photography.
+18. Maintain the reference image's luxury visual identity across every page.
+19. Do not leave major buttons or navigation links non-functional.
+20. Do not use fake payment success, fake AI generation or fake database operations.
+
+If credentials are missing, build the complete integration structure and provide exact setup instructions.
+
+If the project requires multiple implementation passes because of generation limits, continue working on the existing project until every major module is implemented. Do not restart with a different template or replace existing working functionality.
+
+FINAL EXPECTED RESULT:
+
+A complete luxury interior design and home decor e-commerce platform where customers can:
+
+EXPLORE INTERIOR DESIGNS → SELECT THEIR HOME TYPE → CUSTOMIZE ROOMS → CHOOSE THEIR STYLE → VIEW MATCHING DESIGNS → PURCHASE DESIGN PACKAGES → SHOP MATCHING FURNITURE → BUY HOME DECOR → BOOK CONSULTATIONS → MANAGE THEIR ENTIRE PROJECT.
+
+The final website must be visually stunning, professionally structured, fully responsive, database-connected and genuinely functional.
+
+Build LUXORA INTERIORS as a real full-stack digital interior design business, not just a website template.

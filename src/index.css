@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --lux-forest: #07130D;
+    --lux-black: #050705;
+    --lux-emerald: #10251A;
+    --lux-olive: #263B29;
+    --lux-gold: #C99A42;
+    --lux-champagne: #E8C77E;
+    --lux-ivory: #F3EBDD;
+    --lux-muted: #BDB8AA;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #07130D;
+    color: #F3EBDD;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Luxury gold gradient & hairline utilities */
+.btn-gold-gradient {
+  background: linear-gradient(135deg, #C99A42 0%, #E8C77E 50%, #B8862D 100%);
+  color: #050705;
+}
+.btn-gold-gradient:hover {
+  background: linear-gradient(135deg, #D5A84E 0%, #F1D390 50%, #C99A42 100%);
+}
+
+.gold-border-hairline {
+  border: 1px solid rgba(201, 154, 66, 0.28);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 154, 66, 0.45) 50%, transparent 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for dark luxury theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050705;
+}
+::-webkit-scrollbar-thumb {
+  background: #263B29;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C99A42;
+}
